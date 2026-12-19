@@ -123,7 +123,7 @@ export default function AgarwoodSection() {
       >
         <div className="w-full flex items-center justify-center lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] lg:overflow-hidden">
           <div className="w-full max-w-[1440px] mx-auto px-6 md:px-14">
-            <div className="relative w-full min-h-52 sm:min-h-56 lg:min-h-0 h-[24vh] sm:h-[26vh] md:h-[28vh] rounded-[4px] overflow-hidden bg-[#1e201e]">
+            <div className="relative w-full min-h-52 sm:min-h-56 lg:min-h-0 h-[24vh] sm:h-[26vh] md:h-[28vh] rounded-[4px] overflow-hidden bg-[color:var(--brand-dark)]">
               <video
                 ref={videoRef}
                 src="/videos/agarwood-carving.mp4"
@@ -133,15 +133,15 @@ export default function AgarwoodSection() {
                 preload="metadata"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-[#121212]/40 pointer-events-none" />
+              <div className="absolute inset-0 bg-[color:var(--brand-dark)]/[0.58] pointer-events-none" />
               <motion.div
                 style={{ opacity: textOpacity, y: textY }}
                 className="absolute inset-0 z-10 flex flex-col sm:flex-row items-center justify-center gap-2 sm:gap-4 px-6 pointer-events-none text-center sm:text-left max-lg:opacity-100! max-lg:transform-none!"
               >
-                <h2 className="text-2xl sm:text-4xl md:text-[44px] xl:text-[48px] text-white/95 font-medium tracking-wide shrink-0">
+                <h2 className="section-heading-size text-[color:var(--brand-bg)]/95 font-medium tracking-wide shrink-0">
                   AGARWOOD
                 </h2>
-                <p className="max-w-[460px] text-base md:text-[17px] leading-relaxed text-white/90 break-keep">
+                <p className="max-w-[460px] text-base md:text-[17px] leading-relaxed text-[color:var(--brand-bg)]/90 break-keep">
                   탄생 과정부터 효능, 감상법까지. 국제침향협회가 직접 검증하고
                   기록한 진짜 침향의 이야기입니다.
                 </p>
@@ -157,13 +157,13 @@ export default function AgarwoodSection() {
             <h3 className="text-lg font-semibold text-[var(--brand-primary)]">
               {item.title}
             </h3>
-            <p className="mt-1 break-keep text-base leading-relaxed text-[var(--brand-primary)]/80">
+            <p className="mt-1 break-keep text-base leading-relaxed text-[var(--brand-primary)]">
               {item.description}
             </p>
             <Link
               href={item.href}
               aria-label={`${item.title} 더 보기`}
-              className="mt-3 block overflow-hidden bg-[#1a1a1a]"
+              className="mt-3 block overflow-hidden bg-[color:var(--brand-dark)]"
             >
               <img
                 src={item.image}
@@ -210,7 +210,7 @@ export default function AgarwoodSection() {
             <div className="relative flex-initial flex items-center justify-center">
               {/* 배경 이미지 박스 (우측/좌측 교차) */}
               <div
-                className={`relative w-full sm:w-[78%] md:w-[52%] lg:w-[46%] aspect-[4/3] max-h-[520px] overflow-hidden bg-[#1a1a1a] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                className={`relative w-full sm:w-[78%] md:w-[52%] lg:w-[46%] aspect-[4/3] max-h-[520px] overflow-hidden bg-[color:var(--brand-dark)] transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                   isImageRight ? "md:ml-auto" : "md:mr-auto"
                 }`}
               >

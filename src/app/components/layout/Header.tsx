@@ -94,7 +94,7 @@ function HeaderNav({ pathname }: { pathname: string }) {
           menuButtonRef.current?.focus();
         }
       }}
-      className="pointer-events-auto fixed inset-x-0 top-0 z-[100] isolate border-b border-[var(--brand-dark)]/10 bg-[var(--brand-bg)] text-[var(--brand-primary)]"
+      className="pointer-events-auto fixed inset-x-0 top-0 z-[100] isolate border-b border-[var(--brand-primary)]/10 bg-[var(--brand-bg)] text-[var(--brand-primary)]"
     >
       <div className={`${headerRow} h-[72px] items-center`}>
         <Link href="/" onClick={() => setIsMobileOpen(false)} className="shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight lg:w-[120px] lg:text-[22px]">

@@ -9,7 +9,7 @@ import ScienceSection from "./components/sections/ScienceSection";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full bg-[var(--brand-bg)] text-[#121212]">
+    <main className="min-h-screen w-full bg-[var(--brand-bg)] text-[color:var(--brand-dark)]">
       <Header />
       <HeroSection />
       <AboutSection />

@@ -174,7 +174,7 @@ export default function ScienceSection() {
           <motion.div
             style={{ opacity: sideCardOpacity, x: sideLeftX }}
             onClick={() => scrollToSlide(2)}
-            className="hidden sm:block w-[24vw] h-[24vh] rounded-[4px] overflow-hidden bg-[#1c1f1c] shrink-0 cursor-pointer"
+            className="hidden sm:block w-[24vw] h-[24vh] rounded-[4px] overflow-hidden bg-[color:var(--brand-dark)] shrink-0 cursor-pointer"
           >
             <video
               src={SCIENCE_SLIDES[2].video}
@@ -192,7 +192,7 @@ export default function ScienceSection() {
               height: centerHeight,
               borderRadius: centerRadius,
             }}
-            className="relative overflow-hidden bg-[#1c1f1c] shrink-0"
+            className="relative overflow-hidden bg-[color:var(--brand-dark)] shrink-0"
           >
             {/* 바깥 래퍼에만 opacity 크로스페이드 적용 */}
             {SCIENCE_SLIDES.map((slide, idx) => {
@@ -221,7 +221,7 @@ export default function ScienceSection() {
             })}
 
             {/* 가독성용 어두운 오버레이 */}
-            <div className="absolute inset-0 z-10 bg-[#121212]/45 pointer-events-none" />
+            <div className="absolute inset-0 z-10 bg-[color:var(--brand-dark)]/45 pointer-events-none" />
 
             {/* 확대 완료 후 나타나는 UI 콘텐츠 */}
             <motion.div
@@ -229,7 +229,7 @@ export default function ScienceSection() {
               className="absolute inset-0 z-20 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-14 py-6 md:py-10 lg:py-12 flex flex-col justify-between"
             >
               {/* 상단 바: 좌측 카테고리 / 중앙 MORE(고정) / 우측 영문 서브타이틀 */}
-              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)] items-start gap-2 text-white md:grid-cols-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1.15fr)] items-start gap-2 text-[color:var(--brand-bg)] md:grid-cols-3">
                 <div className="overflow-hidden min-h-[28px]">
                   <AnimatePresence mode="wait">
                     <motion.div
@@ -281,7 +281,7 @@ export default function ScienceSection() {
                         delay: 0.05,
                         ease: [0.22, 1, 0.36, 1],
                       }}
-                      className="text-base font-medium tracking-wide text-white/95"
+                      className="text-base font-medium tracking-wide text-[color:var(--brand-bg)]/95"
                     >
                       {activeSlide.subTitle.map((line) => (
                         <div key={line}>{line}</div>
@@ -303,8 +303,8 @@ export default function ScienceSection() {
                       aria-label={`${slide.category} 보기`}
                       className={`transition-all duration-300 ${
                         isActive
-                          ? "w-2 h-1 bg-white opacity-100"
-                          : "w-2 h-1 bg-white/45 hover:bg-white/80"
+                          ? "w-2 h-1 bg-[color:var(--brand-bg)] opacity-100"
+                          : "w-2 h-1 bg-[color:var(--brand-bg)]/45 hover:bg-[color:var(--brand-bg)]/80"
                       }`}
                     />
                   );
@@ -313,16 +313,16 @@ export default function ScienceSection() {
 
               {/* 하단 영역: 좌측 SCIENCE + 설명(고정) / 우측 수치 리스트(전환) */}
               <div className="grid min-w-0 grid-cols-1 gap-4 sm:gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:items-end lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:items-center lg:gap-8">
-                <div className="max-w-[460px] text-white">
-                  <h2 className="text-3xl sm:text-4xl md:text-[48px] font-medium tracking-wide mb-3 sm:mb-5 lg:mb-8">
+                <div className="max-w-[460px] text-[color:var(--brand-bg)]">
+                  <h2 className="section-heading-size font-medium tracking-wide mb-3 sm:mb-5 lg:mb-8">
                     SCIENCE
                   </h2>
-                  <p className="text-[16px] md:text-[17px] leading-[1.8] text-white/90 break-keep">
+                  <p className="text-[16px] md:text-[17px] leading-[1.8] text-[color:var(--brand-bg)]/90 break-keep">
                     {activeSlide.description}
                   </p>
                 </div>
 
-                <div className="w-full min-w-0 bg-[#101710]/55 px-3 sm:px-4 lg:bg-transparent lg:px-0">
+                <div className="w-full min-w-0 bg-[color:var(--brand-dark)]/55 px-3 sm:px-4 lg:bg-transparent lg:px-0">
                   <AnimatePresence mode="wait">
                     <motion.ul
                       key={activeSlide.id}
@@ -330,7 +330,7 @@ export default function ScienceSection() {
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
                       transition={{ duration: 0.25 }}
-                      className="flex flex-col divide-y divide-white/25 border-b border-white/25"
+                      className="flex flex-col divide-y divide-[color:var(--brand-bg)]/25 border-b border-[color:var(--brand-bg)]/25"
                     >
                       {activeSlide.metrics.map((metric, idx) => (
                         <motion.li
@@ -343,9 +343,9 @@ export default function ScienceSection() {
                             delay: idx * 0.06,
                             ease: [0.22, 1, 0.36, 1],
                           }}
-                          className="grid grid-cols-[minmax(0,1fr)_max-content] items-baseline gap-x-3 py-2.5 text-white lg:gap-x-4 lg:py-3.5"
+                          className="grid grid-cols-[minmax(0,1fr)_max-content] items-baseline gap-x-3 py-2.5 text-[color:var(--brand-bg)] lg:gap-x-4 lg:py-3.5"
                         >
-                          <span className="min-w-0 break-keep text-base leading-snug text-white/95 lg:text-[20px]">
+                          <span className="min-w-0 break-keep text-base leading-snug text-[color:var(--brand-bg)]/95 lg:text-[20px]">
                             {metric.label}
                           </span>
                           <span className="whitespace-nowrap text-right text-xl sm:text-2xl lg:text-[30px] font-medium font-asta-stat tabular-nums">
@@ -364,7 +364,7 @@ export default function ScienceSection() {
           <motion.div
             style={{ opacity: sideCardOpacity, x: sideRightX }}
             onClick={() => scrollToSlide(1)}
-            className="hidden sm:block w-[24vw] h-[24vh] rounded-[4px] overflow-hidden bg-[#1c1f1c] shrink-0 cursor-pointer"
+            className="hidden sm:block w-[24vw] h-[24vh] rounded-[4px] overflow-hidden bg-[color:var(--brand-dark)] shrink-0 cursor-pointer"
           >
             <video
               src={SCIENCE_SLIDES[1].video}

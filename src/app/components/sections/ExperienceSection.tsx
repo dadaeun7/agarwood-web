@@ -81,7 +81,7 @@ export default function ExperienceSection() {
             className="lg:col-span-5 flex flex-col justify-between gap-12"
           >
             <div>
-              <h2 className="text-3xl sm:text-4xl md:text-[46px] font-medium tracking-tight break-keep">
+              <h2 className="section-heading-size font-medium tracking-tight break-keep">
                 {PRESS_META.title}
               </h2>
             </div>

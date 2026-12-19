@@ -24,7 +24,7 @@ const HERO_SLIDES: HeroSlide[] = [
     video: "/videos/hero/hero-1.mp4",
     poster: "/images/hero/hero-1.png",
     alt: "최상급 침향 원목 팔찌와 열매",
-    overlayClassName: "bg-black/25",
+    overlayClassName: "bg-[color:var(--brand-dark)]/25",
     objectPosition: "50% 50%",
     scale: 1,
   },
@@ -34,7 +34,7 @@ const HERO_SLIDES: HeroSlide[] = [
     video: "/videos/hero/hero-2.mp4",
     poster: "/images/hero/hero-2.png",
     alt: "Aquilaria crassna 침향 원목",
-    overlayClassName: "bg-black/20",
+    overlayClassName: "bg-[color:var(--brand-dark)]/20",
     objectPosition: "0% 5%",
     mobileObjectPosition: "50% 50%",
     scale: 1,
@@ -45,7 +45,7 @@ const HERO_SLIDES: HeroSlide[] = [
     video: "/videos/hero/hero-3.mp4",
     poster: "/images/hero/hero-3.png",
     alt: "성분 분석이 완료된 정품 침향 원목",
-    overlayClassName: "bg-black/30",
+    overlayClassName: "bg-[color:var(--brand-dark)]/30",
     objectPosition: "50% 50%",
     scale: 1,
   },
@@ -56,7 +56,7 @@ const HERO_SLIDES: HeroSlide[] = [
     poster: "/images/hero/hero-4.png",
     alt: "베트남 침향나무 서식지",
     hasFormula: true,
-    overlayClassName: "bg-black/30",
+    overlayClassName: "bg-[color:var(--brand-dark)]/30",
     objectPosition: "50% 50%",
     scale: 1,
   },
@@ -66,7 +66,7 @@ const HERO_SLIDES: HeroSlide[] = [
     video: "none",
     poster: "/images/hero/hero-5-centered-web.png",
     alt: "천년의 시간이 응축된 침향 원목",
-    overlayClassName: "bg-black/30",
+    overlayClassName: "bg-[color:var(--brand-dark)]/30",
     objectPosition: "20% 80%",
     mobileObjectPosition: "65% 82%",
     scale: 1.08,
@@ -109,7 +109,7 @@ function RunwayLogoTitle({
         },
       }}
       aria-label={title}
-      className="w-full text-base md:text-lg lg:text-xl font-medium tracking-tight leading-snug text-center text-white drop-shadow-sm break-keep"
+      className="w-full text-base md:text-lg lg:text-xl font-medium tracking-tight leading-snug text-center text-[color:var(--brand-bg)] drop-shadow-sm break-keep"
     >
       {words.map((word, wordIndex) => (
         <React.Fragment key={`${triggerKey}-word-${wordIndex}`}>
@@ -215,7 +215,7 @@ function SlideVideoLayer({
       )}
       <div
         className={`absolute inset-0 ${
-          slide.overlayClassName ?? "bg-black/25"
+          slide.overlayClassName ?? "bg-[color:var(--brand-dark)]/25"
         } pointer-events-none`}
       />
     </motion.div>
@@ -291,7 +291,7 @@ export default function HeroSection() {
 
           {/* 하단 컨트롤 바 */}
           <div className="relative z-10 w-full h-full flex flex-col justify-end">
-            <div className="px-2 sm:px-5 md:px-8 py-4 md:py-5 bg-gradient-to-t from-black/65 via-black/30 to-transparent text-white">
+            <div className="hero-controls-scrim px-2 sm:px-5 md:px-8 py-4 md:py-5 text-[color:var(--brand-bg)]">
               <div className="grid grid-cols-[auto_auto] items-center justify-between gap-x-2 gap-y-3 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-4">
                 <div className="col-span-2 row-start-1 min-w-0 px-1 lg:col-span-1 lg:col-start-2 lg:px-2">
                   <AnimatePresence mode="wait" initial={false}>
@@ -308,7 +308,7 @@ export default function HeroSection() {
                     type="button"
                     onClick={handlePrev}
                     aria-label="이전 슬라이드"
-                    className="w-10 h-10 rounded-full border border-white/50 flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                    className="hero-arrow-hit w-10 h-10 rounded-full border border-[color:var(--brand-bg)]/50 flex items-center justify-center text-[color:var(--brand-bg)]/90 hover:text-[color:var(--brand-bg)] hover:bg-[color:var(--brand-bg)]/15 transition-colors cursor-pointer"
                   >
                     <svg
                       width="16"
@@ -330,7 +330,7 @@ export default function HeroSection() {
                     type="button"
                     onClick={handleNext}
                     aria-label="다음 슬라이드"
-                    className="w-10 h-10 rounded-full border border-white/50 flex items-center justify-center text-white/90 hover:text-white hover:bg-white/15 transition-colors cursor-pointer"
+                    className="hero-arrow-hit w-10 h-10 rounded-full border border-[color:var(--brand-bg)]/50 flex items-center justify-center text-[color:var(--brand-bg)]/90 hover:text-[color:var(--brand-bg)] hover:bg-[color:var(--brand-bg)]/15 transition-colors cursor-pointer"
                   >
                     <svg
                       width="16"
@@ -361,8 +361,8 @@ export default function HeroSection() {
                           aria-label={`${idx + 1}번 슬라이드 보기`}
                           className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                             isActive
-                              ? "w-8 bg-white"
-                              : "w-2 bg-white/50 hover:bg-white/85"
+                              ? "w-8 bg-[color:var(--brand-bg)]"
+                              : "w-2 bg-[color:var(--brand-bg)]/50 hover:bg-[color:var(--brand-bg)]/85"
                           }`}
                         />
                       );
@@ -376,7 +376,7 @@ export default function HeroSection() {
                       aria-label={
                         isPlaying ? "슬라이드 일시정지" : "슬라이드 재생"
                       }
-                      className="w-10 h-10 rounded-full border border-white/50 flex items-center justify-center text-white hover:bg-white/15 transition-colors cursor-pointer"
+                      className="w-10 h-10 rounded-full border border-[color:var(--brand-bg)]/50 flex items-center justify-center text-[color:var(--brand-bg)] hover:bg-[color:var(--brand-bg)]/15 transition-colors cursor-pointer"
                     >
                       {isPlaying ? (
                         <svg

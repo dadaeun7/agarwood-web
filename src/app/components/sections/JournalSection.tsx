@@ -104,21 +104,21 @@ export default function JournalSection() {
       id="journal"
       ref={sectionRef}
       aria-label="JOURNAL 섹션"
-      className="relative w-full lg:h-[210vh] bg-[var(--brand-primary)] text-white"
+      className="relative w-full lg:h-[210vh] bg-[var(--brand-primary)] text-[color:var(--brand-bg)]"
     >
       <div className="relative flex w-full flex-col justify-center py-10 md:py-14 lg:sticky lg:top-[72px] lg:h-[calc(100vh-72px)] lg:overflow-hidden">
         {/* 가독성용 어두운 오버레이 */}
-        <div className="absolute inset-0 bg-[#121212]/70 pointer-events-none" />
+        <div className="absolute inset-0 bg-[color:var(--brand-dark)]/70 pointer-events-none" />
 
         {/* 콘텐츠 영역 */}
         <div className="relative z-10 w-full max-w-[1650px] mx-auto px-6 md:px-14">
           {/* 상단 헤더 + Hover 유도 힌트 */}
           <div className="max-w-[1450px] mx-auto flex flex-col lg:flex-row lg:items-end justify-between gap-4 lg:gap-10 mb-8 lg:mb-11">
             <div className="flex flex-col lg:flex-row lg:items-center gap-4 lg:gap-20">
-              <h2 className="text-3xl sm:text-4xl md:text-[44px] xl:text-[52px] font-medium tracking-wide shrink-0">
+              <h2 className="section-heading-size font-medium tracking-wide shrink-0">
                 JOURNAL
               </h2>
-              <p className="max-w-[500px] text-[16px] md:text-[17.5px] leading-relaxed text-white/90 break-keep">
+              <p className="max-w-[500px] text-[16px] md:text-[17.5px] leading-relaxed text-[color:var(--brand-bg)]/90 break-keep">
                 역사와 전통 속에서 이어온 침향의 가치를 다도와 명상,
                 <br className="hidden lg:block" />
                 교육 프로그램으로 풀어낸 국제침향협회의 문화 기록입니다.
@@ -130,7 +130,7 @@ export default function JournalSection() {
               style={{ opacity: hintOpacity }}
               className="hidden shrink-0 flex-col items-end gap-2 lg:flex"
             >
-              <div className="w-32 h-[1px] bg-white/20 overflow-hidden">
+              <div className="w-32 h-[1px] bg-[color:var(--brand-bg)]/20 overflow-hidden">
                 <motion.div
                   style={{ scaleX: progressScaleX, transformOrigin: "0% 50%" }}
                   className="w-full h-full bg-[#F6F4EF]"
@@ -150,7 +150,7 @@ export default function JournalSection() {
                 <Link
                   key={item.id}
                   href={item.href}
-                  className="group relative block min-w-0 w-full bg-[#1a1a1a] lg:h-[420px] lg:overflow-hidden"
+                  className="group relative block min-w-0 w-full bg-[color:var(--brand-dark)] lg:h-[420px] lg:overflow-hidden"
                 >
                   {/* 카드 이미지 */}
                   <img
@@ -160,12 +160,12 @@ export default function JournalSection() {
                     className="block aspect-[16/10] w-full object-cover lg:aspect-auto lg:h-full lg:transition-transform lg:duration-700 lg:group-hover:scale-105"
                   />
                   {/* Hover 시 나타나는 오버레이 */}
-                  <div className="flex flex-col gap-3 bg-[#121212] p-4 sm:p-5 lg:absolute lg:inset-0 lg:justify-between lg:bg-[#121212]/72 lg:p-7 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 [@media(hover:none)]:lg:opacity-100">
-                    <h3 className="text-xl md:text-[23px] font-medium tracking-tight text-white">
+                  <div className="flex flex-col gap-3 bg-[color:var(--brand-dark)] p-4 sm:p-5 lg:absolute lg:inset-0 lg:justify-between lg:bg-[color:var(--brand-dark)]/72 lg:p-7 lg:opacity-0 lg:transition-opacity lg:duration-300 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 [@media(hover:none)]:lg:opacity-100">
+                    <h3 className="text-xl md:text-[23px] font-medium tracking-tight text-[color:var(--brand-bg)]">
                       {item.title}
                     </h3>
 
-                    <div className="order-3 flex items-center gap-2 text-white lg:order-none lg:flex-col lg:justify-center">
+                    <div className="order-3 flex items-center gap-2 text-[color:var(--brand-bg)] lg:order-none lg:flex-col lg:justify-center">
                       <span className="text-base lg:text-[13px] font-medium tracking-[0.2em]">
                         MORE
                       </span>
@@ -186,7 +186,7 @@ export default function JournalSection() {
                       </svg>
                     </div>
 
-                    <p className="text-[16px] md:text-[17px] leading-relaxed text-white/95 break-keep">
+                    <p className="text-[16px] md:text-[17px] leading-relaxed text-[color:var(--brand-bg)]/95 break-keep">
                       {item.description}
                     </p>
                   </div>

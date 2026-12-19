@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import {
   motion,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -144,6 +145,8 @@ const HISTORY_TIMELINE: HistoryYearBlock[] = [
   },
 ];
 
+const TIMELINE_PASSED_GRAY = "#CCCAC6";
+
 function BurningTimelineTrack({
   containerRef,
 }: {
@@ -160,33 +163,58 @@ function BurningTimelineTrack({
     restDelta: 0.001,
   });
 
-  const emberTop = useTransform(smoothProgress, [0, 1], ["0%", "100%"]);
+  const trackTop = useMotionValue(0);
+  const trackHeight = useMotionValue(0);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const markers = Array.from(
+      container.querySelectorAll<HTMLElement>("[data-history-year-dot]"),
+    );
+    const first = markers[0];
+    const last = markers[markers.length - 1];
+    if (!first || !last) return;
+
+    // Layout offsets exclude each year row’s entrance translation.
+    const center = (marker: HTMLElement) =>
+      (marker.parentElement?.offsetTop ?? 0) + marker.offsetTop + marker.offsetHeight / 2;
+    const measure = () => {
+      const start = center(first);
+      trackTop.set(start);
+      trackHeight.set(Math.max(0, center(last) - start));
+    };
+
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    for (const marker of markers) {
+      if (marker.parentElement) observer.observe(marker.parentElement);
+    }
+    return () => observer.disconnect();
+  }, [containerRef, trackHeight, trackTop]);
 
   return (
-    <div
+    <motion.div
       aria-hidden="true"
-      className="pointer-events-none absolute left-[11px] sm:left-[15px] top-3 bottom-3 w-[2px]"
+      data-history-track
+      style={{ top: trackTop, height: trackHeight }}
+      className="pointer-events-none absolute left-[11px] sm:left-[15px] w-[2px]"
     >
-      {/* 아직 지나가지 않은 회색 라인 */}
-      <div className="h-full w-full rounded-full bg-[#121212]/[0.18]" />
+      {/* 아직 지나지 않은 흰색 선 */}
+      <div className="h-full w-full rounded-full bg-white" />
 
-      {/* 지나간 자리 흰색 라인 */}
+      {/* 지나간 구간은 점과 같은 회색 */}
       <motion.div
         style={{
           scaleY: smoothProgress,
           transformOrigin: "top center",
+          backgroundColor: TIMELINE_PASSED_GRAY,
         }}
-        className="absolute inset-0 w-full rounded-full bg-white"
+        className="absolute inset-0 w-full rounded-full"
       />
-
-      {/* 현재 진행 끝점 */}
-      <motion.div
-        style={{ top: emberTop }}
-        className="absolute left-1/2 -translate-x-1/2 -translate-y-1/2"
-      >
-        <span className="block h-2.5 w-2.5 rounded-full bg-white" />
-      </motion.div>
-    </div>
+    </motion.div>
   );
 }
 
@@ -274,7 +302,7 @@ export default function HistorySection() {
     <section
       id="about-history"
       aria-label="IAA & IAMA가 걸어온 길"
-      className="w-full overflow-x-clip bg-[#F6F4EF] text-[var(--brand-dark)]"
+      className="w-full overflow-x-clip bg-[color:var(--brand-bg)] text-[var(--brand-dark)]"
     >
       {/* 1. 인트로 영상 -> 가운데 정렬 단어 순차 등장 */}
       <div
@@ -292,9 +320,9 @@ export default function HistorySection() {
           preload="metadata"
           className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-[color:var(--brand-dark)]/45" />
 
-        <div className="relative z-10 max-w-[900px] mx-auto px-6 md:px-14 py-16 text-center text-[#F6F4EF] font-asta-stat">
+        <div className="relative z-10 max-w-[900px] mx-auto px-6 md:px-14 py-16 text-center text-[color:var(--brand-bg)] font-asta-stat">
           <motion.div
             key={introActive ? "intro-play" : "intro-idle"}
             variants={wordContainerVariants}
@@ -305,7 +333,7 @@ export default function HistorySection() {
             <h2 className="text-4xl sm:text-5xl md:text-[58px] font-semibold tracking-tight leading-tight">
               <StaggeredWords text={INTRO_TITLE} />
             </h2>
-            <p className="text-lg sm:text-xl md:text-[22px] font-medium text-[#F6F4EF]/90">
+            <p className="text-lg sm:text-xl md:text-[22px] font-medium text-[color:var(--brand-bg)]/90">
               <StaggeredWords text={INTRO_SUBTITLE} />
             </p>
           </motion.div>
@@ -321,7 +349,7 @@ export default function HistorySection() {
           transition={{ duration: 0.6, delay: 0.08, ease: EASE }}
           className="mb-16 md:mb-24 space-y-8 font-asta-stat"
         >
-          <h3 className="text-3xl sm:text-4xl md:text-[46px] font-semibold tracking-tight leading-[1.15] text-[var(--brand-dark)] whitespace-pre-line break-keep">
+          <h3 className="section-heading-size font-semibold tracking-tight leading-[1.15] text-[var(--brand-dark)] whitespace-pre-line break-keep">
             {JOURNEY_BANNER.title}
           </h3>
           <p className="max-w-[665px] text-base sm:text-lg md:text-[19px] leading-relaxed text-[var(--brand-dark)]/85 break-keep">
@@ -387,14 +415,15 @@ function YearRow({
       transition={{ duration: 0.55, ease: EASE }}
       className="relative grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start"
     >
-      {/* 타임라인 노드 (미도달: 선과 같은 회색 / 도달: 흰색, 외곽 링 없음) */}
+      {/* 미도달: 흰색 / 지나간 점: 회색 */}
       <motion.span
         aria-hidden="true"
+        data-history-year-dot
         style={{
           backgroundColor: useTransform(
             isLit,
             [0, 1],
-            ["rgba(18, 18, 18, 0.18)", "#FFFFFF"],
+            ["#FFFFFF", TIMELINE_PASSED_GRAY],
           ),
         }}
         className="absolute z-10 -left-11 sm:-left-14 top-2.5 h-3.5 w-3.5 rounded-full translate-x-[5px] sm:translate-x-[9px]"

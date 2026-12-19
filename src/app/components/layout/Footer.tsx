@@ -42,7 +42,7 @@ export default function Footer({
   return (
     <footer
       aria-label="푸터"
-      className="relative w-full overflow-hidden bg-[#4E6151] text-[#F6F4EF]"
+      className="relative w-full overflow-hidden bg-[#4E6151] text-[color:var(--brand-bg)]"
     >
       {/* 배경 동영상 레이어 */}
       {backgroundVideoSrc && (
@@ -61,7 +61,7 @@ export default function Footer({
             className="h-full w-full object-cover"
           />
           <div className={`absolute inset-0 ${videoOverlayClassName}`} />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-transparent to-black/45" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[color:var(--brand-dark)]/25 via-transparent to-[color:var(--brand-dark)]/45" />
         </div>
       )}
 
@@ -77,7 +77,7 @@ export default function Footer({
           type="button"
           onClick={scrollToTop}
           aria-label="페이지 최상단으로 이동"
-          className="absolute top-[16px] w-11 h-11 border border-[#F6F4EF]/35 bg-[#F6F4EF]/10 text-[#F6F4EF] flex items-center justify-center transition-colors hover:bg-[#F6F4EF] hover:text-[#4E6151] cursor-pointer"
+          className="absolute top-[16px] w-11 h-11 border border-[color:var(--brand-bg)]/35 bg-[color:var(--brand-bg)]/10 text-[color:var(--brand-bg)] flex items-center justify-center transition-colors hover:bg-[color:var(--brand-bg)] hover:text-[#4E6151] cursor-pointer"
         >
           <svg
             width="18"
@@ -98,7 +98,7 @@ export default function Footer({
         <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-14 lg:gap-24 pb-20 md:pb-28">
           <div className="w-full lg:w-[340px] shrink-0 flex flex-col justify-between gap-10">
             <div className="space-y-6">
-              <p className="text-2xl sm:text-3xl md:text-[32px] font-normal tracking-tight leading-[1.35] whitespace-pre-line text-[#F6F4EF]">
+              <p className="text-2xl sm:text-3xl md:text-[32px] font-normal tracking-tight leading-[1.35] whitespace-pre-line text-[color:var(--brand-bg)]">
                 {headline}
               </p>
             </div>
@@ -113,7 +113,7 @@ export default function Footer({
               <div key={group.id} className="space-y-3">
                 <Link
                   href={group.href}
-                  className="block text-[15.5px] md:text-[15.5px] font-normal tracking-[0.06em] text-[#F6F4EF]/60 hover:text-[#F6F4EF] transition-colors"
+                  className="block text-[15.5px] md:text-[15.5px] font-normal tracking-[0.06em] text-[color:var(--brand-bg)]/85 hover:text-[color:var(--brand-bg)] transition-colors"
                 >
                   {group.label}
                 </Link>
@@ -123,7 +123,7 @@ export default function Footer({
                     <li key={`${group.id}-${item.label}`}>
                       <Link
                         href={item.href}
-                        className="text-[16px] md:text-[16px] font-normal text-[#F6F4EF]/90 hover:text-white transition-colors break-keep"
+                        className="text-[16px] md:text-[16px] font-normal text-[color:var(--brand-bg)] hover:text-[color:var(--brand-bg)] transition-colors break-keep"
                       >
                         {item.label}
                       </Link>
@@ -136,7 +136,7 @@ export default function Footer({
         </div>
 
         {/* 메타 정보 및 정책 라인 */}
-        <div className="pt-6 border-t border-[#F6F4EF]/15 flex flex-col gap-3 text-[16.5px] text-[#F6F4EF]/70">
+        <div className="pt-6 border-t border-[color:var(--brand-bg)]/15 flex flex-col gap-3 text-[16.5px] text-[color:var(--brand-bg)]/70">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
             <span>
               Copyright © {year ?? ""} International Agarwood Association. All
@@ -147,19 +147,19 @@ export default function Footer({
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link
               href="#privacy"
-              className="text-[#F6F4EF]/90 font-normal hover:text-white hover:underline underline-offset-4"
+              className="text-[color:var(--brand-bg)]/90 font-normal hover:text-[color:var(--brand-bg)] hover:underline underline-offset-4"
             >
               개인정보 처리방침
             </Link>
             <Link
               href="#policy"
-              className="hover:text-[#F6F4EF] transition-colors"
+              className="hover:text-[color:var(--brand-bg)] transition-colors"
             >
               운영 정책
             </Link>
             <Link
               href="#contact"
-              className="hover:text-[#F6F4EF] transition-colors"
+              className="hover:text-[color:var(--brand-bg)] transition-colors"
             >
               문의 안내
             </Link>
@@ -172,7 +172,7 @@ export default function Footer({
         aria-hidden="true"
         className="pointer-events-none relative z-10 w-full overflow-hidden select-none px-4 md:px-10 -mb-3 md:-mb-6"
       >
-        <p className="text-center font-semibold uppercase tracking-[-0.04em] leading-[0.86] text-[#F6F4EF]/[0.14] text-[15vw] xl:text-[196px] whitespace-nowrap">
+        <p className="text-center font-semibold uppercase tracking-[-0.04em] leading-[0.86] text-[color:var(--brand-bg)]/[0.14] text-[15vw] xl:text-[196px] whitespace-nowrap">
           {watermarkText}
         </p>
       </div>

@@ -140,7 +140,7 @@ export default function AboutSection() {
         <div className="w-full max-w-[1550px] h-full mx-auto px-4 sm:px-6 md:px-14 flex items-start justify-center">
           <motion.div
             style={{ height: mediaHeight, marginTop: mediaMarginTop }}
-            className="relative w-full overflow-hidden bg-[#1e201e]"
+            className="relative w-full overflow-hidden bg-[color:var(--brand-dark)]"
           >
             <motion.video
               ref={videoRef}
@@ -155,15 +155,15 @@ export default function AboutSection() {
 
             <motion.div
               style={{ opacity: overlayOpacity }}
-              className="absolute inset-0 z-10 bg-[#121212] pointer-events-none"
+              className="absolute inset-0 z-10 bg-[color:var(--brand-dark)] pointer-events-none"
             />
 
             {/* [1단계] 작은 띠일 때 문구 */}
             <motion.div
               style={{ opacity: introTextOpacity, y: introTextY }}
-              className="absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-6 pointer-events-none"
+              className="about-intro-scrim absolute inset-0 z-20 flex items-center justify-center px-4 sm:px-6 pointer-events-none"
             >
-              <p className="text-white text-base sm:text-xl md:text-[18px] font-medium tracking-tight text-center drop-shadow-sm break-keep">
+              <p className="text-[color:var(--brand-bg)] text-base sm:text-xl md:text-[18px] font-medium tracking-tight text-center drop-shadow-sm break-keep">
                 침향의 본질을 지키고, 신뢰의 기준을 세웁니다.
               </p>
             </motion.div>
@@ -175,10 +175,10 @@ export default function AboutSection() {
                 style={{ opacity: headerOpacity, y: headerY }}
                 className="flex shrink-0 flex-col items-start justify-between gap-5 lg:flex-row lg:gap-10"
               >
-                <h2 className="text-white text-3xl sm:text-4xl md:text-[48px] font-medium tracking-wide shrink-0">
+                <h2 className="text-[color:var(--brand-bg)] section-heading-size font-medium tracking-wide shrink-0">
                   ABOUT
                 </h2>
-                <p className="max-w-[520px] text-white/90 text-base md:text-[17px] leading-[1.7] lg:text-right break-keep">
+                <p className="max-w-[520px] text-[color:var(--brand-bg)]/90 text-base md:text-[17px] leading-[1.7] lg:text-right break-keep">
                   국제침향협회(IAA)는 원산지 자생림 보존부터 분자 수준의 성분
                   검증,
                   <br className="hidden lg:inline" /> 전통 향 문화 계승까지
@@ -194,15 +194,15 @@ export default function AboutSection() {
                     <motion.div
                       key={col.id}
                       style={{ opacity: columnsOpacity }}
-                      className={`relative flex flex-col justify-between border-l border-white/40 ${
-                        isLast ? "sm:border-r border-white/40" : ""
+                      className={`relative flex flex-col justify-between border-l border-[color:var(--brand-bg)]/40 ${
+                        isLast ? "sm:border-r border-[color:var(--brand-bg)]/40" : ""
                       } min-w-0 pl-6 sm:pl-4 lg:pl-10 pr-5 sm:pr-3 lg:pr-8 py-4 sm:py-2 min-h-0 sm:min-h-[245px] lg:min-h-[320px]`}
                     >
                       <motion.div style={{ y: columnsY }}>
-                        <h3 className="font-asta-stat text-white text-xl sm:text-2xl md:text-[30px] font-medium tracking-tight mb-4 sm:mb-6">
+                        <h3 className="font-asta-stat text-[color:var(--brand-bg)] text-xl sm:text-2xl md:text-[30px] font-medium tracking-tight mb-4 sm:mb-6">
                           {col.title}
                         </h3>
-                        <ul className="flex flex-col gap-1.5 sm:gap-2 text-white/85 text-base lg:text-[18px] leading-[1.7] break-keep">
+                        <ul className="flex flex-col gap-1.5 sm:gap-2 text-[color:var(--brand-bg)]/85 text-base lg:text-[18px] leading-[1.7] break-keep">
                           {col.items.map((item) => (
                             <li key={item}><AboutItemText value={item} /></li>
                           ))}
@@ -212,7 +212,7 @@ export default function AboutSection() {
                       <div className="overflow-hidden mt-6 lg:mt-14">
                         <motion.p
                           style={{ x: roleX, opacity: roleOpacity }}
-                          className="text-white text-base lg:text-[20px] font-medium tracking-wide"
+                          className="text-[color:var(--brand-bg)] text-base lg:text-[20px] font-medium tracking-wide"
                         >
                           {col.roleLabel}
                         </motion.p>
@@ -229,7 +229,7 @@ export default function AboutSection() {
               >
                 <Link
                   href="#about-detail"
-                  className="group inline-flex items-center gap-2 text-white text-base font-medium tracking-wider hover:opacity-80 transition-opacity"
+                  className="group inline-flex items-center gap-2 text-[color:var(--brand-bg)] text-base font-medium tracking-wider hover:opacity-80 transition-opacity"
                 >
                   <span>MORE</span>
                   <svg
