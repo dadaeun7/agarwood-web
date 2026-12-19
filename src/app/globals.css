@@ -1,26 +1,84 @@
+@import url("https://fonts.googleapis.com/css2?family=Asta+Sans:wght@300..800&display=swap");
 @import "tailwindcss";
 
+.font-asta-stat {
+  font-family: "Asta Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500; /* 300~800 중 원하는 값 (스샷 톤이면 400~500 권장) */
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --brand-primary: #4e6151;
+  --brand-bg: #f6f4ef;
+  --brand-dark: #0a0809;
+  --brand-gray: #f2f2f2;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--brand-bg);
+  color: var(--brand-primary);
+}
+
+/* 1) 수식 SVG: 검은 선만 밝게 바꾸고 빨간색은 유지 */
+.formula-svg [stroke="#000"],
+.formula-svg [stroke="#000000"],
+.formula-svg [stroke="black"] {
+  stroke: #f5f5f2;
+}
+
+.formula-svg [fill="#000"],
+.formula-svg [fill="#000000"],
+.formula-svg [fill="black"] {
+  fill: #f5f5f2;
+}
+
+/* 2) SVG 선이 그려지는 애니메이션 */
+@keyframes drawFormula {
+  from {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* 3) 수식 전체가 살짝 떠 있는 듯한 효과 */
+@keyframes floatFormula {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-formula-draw path,
+.animate-formula-draw line,
+.animate-formula-draw polyline,
+.animate-formula-draw polygon {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawFormula 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-formula-float {
+  animation: floatFormula 6s ease-in-out infinite;
+}
+
+
+/* Keep small body text, captions and labels readable below the md breakpoint. */
+@media (width < 48rem) {
+  :root {
+    --text-xs: 0.96875rem;
+    --text-sm: 0.96875rem;
+  }
+
+  :where(.text-\[15px\]) {
+    font-size: 0.96875rem;
+  }
 }
